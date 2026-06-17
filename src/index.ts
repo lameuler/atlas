@@ -1,4 +1,5 @@
 import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { unified } from '@astrojs/markdown-remark'
 import sitemap from '@astrojs/sitemap'
 import svelte from '@astrojs/svelte'
 import virtual from '@rollup/plugin-virtual'
@@ -138,16 +139,20 @@ export default function atlas(options: AtlasOptions): AstroIntegration {
                         ],
                     },
                     markdown: {
-                        rehypePlugins: [rehypeAside, [rehypeLinks, updatedConfig]],
+                        processor: unified({
+                            rehypePlugins: [rehypeAside, [rehypeLinks, updatedConfig]],
+                        }),
                     },
                 })
                 globalThis.atlasAstroMarkdownOptions = finalConfig.markdown
                 updateConfig({
                     markdown: {
-                        rehypePlugins: [
-                            rehypeHeadingIds,
-                            [rehypeAutolinkHeadings, { behavior: 'append', content: linkIcon }],
-                        ],
+                        processor: unified({
+                            rehypePlugins: [
+                                rehypeHeadingIds,
+                                [rehypeAutolinkHeadings, { behavior: 'append', content: linkIcon }],
+                            ],
+                        }),
                     },
                 })
             },

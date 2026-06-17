@@ -7,9 +7,9 @@ import { h } from 'hastscript'
 import type { Plugin } from 'unified'
 import { visit } from 'unist-util-visit'
 
+import { ALERTS } from './common.js'
 import { getId } from './content.js'
 import { canonicalPathname, getEntryPathname } from './util.js'
-import { ALERTS } from './common.js'
 
 export const rehypeAside: Plugin<[], Root> = () => {
     return (tree) => {

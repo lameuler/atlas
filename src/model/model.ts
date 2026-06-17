@@ -194,7 +194,7 @@ class NamedMap {
         readonly kind: Named['kind'],
         readonly parent: Named,
         readonly depth: number = 1,
-        readonly options: { comments?: boolean } = {}
+        readonly options: { comments?: boolean } = {},
     ) {}
 
     get(name: string, id: number): Named {
@@ -268,7 +268,10 @@ class NamedMap {
                                 id: signature.id,
                                 heading: { depth: 5, slug: false, text: 'Signature:' },
                                 kind: 'Constructor',
-                                excerpt: Excerpt.of(signature, { comments: this.options.comments, space: 4 }),
+                                excerpt: Excerpt.of(signature, {
+                                    comments: this.options.comments,
+                                    space: 4,
+                                }),
                                 docs: Docs.of(signature, true),
                                 source: signature.sources?.[0],
                                 inheritedFrom: getInheritedFrom(signature),
@@ -298,7 +301,7 @@ class NamedMap {
                 ref.id,
                 'Call Signatures',
                 'Call',
-                this.options
+                this.options,
             )
             const container: ContainerDeclaration = {
                 ...declaration,
@@ -343,7 +346,10 @@ class NamedMap {
                 if (!hasConstructor) {
                     const container: ContainerDeclaration = {
                         ...declaration,
-                        excerpt: Excerpt.ofProperty(ref, { collapse: true, comments: this.options.comments }),
+                        excerpt: Excerpt.ofProperty(ref, {
+                            collapse: true,
+                            comments: this.options.comments,
+                        }),
                         kind: 'Interface',
                         members: members.getAll({ depth: 2, text: 'Members' }),
                         staticMembers: new NamedList({ depth: 2, text: 'Static Members' }),
@@ -377,7 +383,7 @@ function getSignatureDeclarations(
     id: number,
     name: string,
     kind: Omit<DeclarationKind, 'Class' | 'Interface'>,
-    options: { comments?: boolean } = {}
+    options: { comments?: boolean } = {},
 ): Named | undefined {
     if (signatures && signatures.length > 0) {
         const declarations: Declaration[] = []
@@ -468,8 +474,12 @@ class EntryBuilder {
             return this.entry
         }
         this.exports.forEach((named) => {
+            // generate page path
             named.heading.slug = this.slugger.slug(this.entry.heading.slug + '/' + named.name)
             named.href = getEntryPathname(named.heading.slug, this.base, this.format)
+
+            // show the declaration type if there are multiple types
+            // eg Variable Signature and Type Signature
             const firstKind = named.declarations[0].kind
             for (const { kind } of named.declarations.slice(1)) {
                 if (kind !== firstKind) {
@@ -479,6 +489,8 @@ class EntryBuilder {
                     break
                 }
             }
+
+            // the default export is documented on the entrypoint page
             if (named.name === 'default') {
                 this.entry.declarations = named.declarations
                 for (const declaration of named.declarations) {

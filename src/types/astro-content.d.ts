@@ -24,7 +24,7 @@ declare module 'astro:content' {
         id: string
         body?: string
         collection: 'docs'
-        data: import('zod').infer<typeof import('../content.ts').docsSchema>
+        data: import('astro/zod').infer<typeof import('../content.ts').docsSchema>
         rendered?: RenderedContent
         filePath?: string
     }

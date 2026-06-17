@@ -4,9 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { parseFrontmatter } from '@astrojs/markdown-remark'
 import { type Loader, glob } from 'astro/loaders'
-import { slug } from 'github-slugger'
 import { z } from 'astro/zod'
-
+import { slug } from 'github-slugger'
 
 const page = z
     .object({

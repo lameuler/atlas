@@ -153,14 +153,14 @@ export interface OBJExtras {
     optionalGetNum?: {
         (): number
         (n: number): number
-    }
+    };
     (): string
     new (): string
     [a: number]: unknown
     /**
      * hey
      */
-    id: { 
+    id: {
         [a: number]: string
     }
     /**

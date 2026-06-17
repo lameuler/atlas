@@ -8,9 +8,9 @@ import {
     makeRecursiveVisitor,
 } from 'typedoc'
 
+import { use } from './comment.js'
 import { getInlineProcessor, getProcessor, getTextProcessor } from './markdown.js'
 import { LinkResolver } from './model.js'
-import { use } from './comment.js'
 
 class DocsReference {
     #text: string
@@ -274,7 +274,10 @@ export class Docs implements DocsOptions {
                 makeRecursiveVisitor({
                     reflection(type) {
                         const signatures = type.declaration.getAllSignatures()
-                        if (signatures.length === 1 && (type.declaration.children?.length ?? 0) === 0) {
+                        if (
+                            signatures.length === 1 &&
+                            (type.declaration.children?.length ?? 0) === 0
+                        ) {
                             const signature = signatures[0]
                             for (const typeParam of signature.typeParameters ?? []) {
                                 typeParams.push(

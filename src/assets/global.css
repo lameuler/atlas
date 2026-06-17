@@ -78,9 +78,10 @@ samp {
     font-size: inherit;
 }
 [data-font='system'] :is(.mono, code, pre, samp) {
-    font-family: ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono',
-        'Oxygen Mono', 'Ubuntu Mono', 'Source Code Pro', 'Fira Mono', 'Droid Sans Mono', 'Consolas',
-        'Courier New', monospace;
+    font-family:
+        ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Oxygen Mono',
+        'Ubuntu Mono', 'Source Code Pro', 'Fira Mono', 'Droid Sans Mono', 'Consolas', 'Courier New',
+        monospace;
 }
 kbd {
     font-family: inherit;

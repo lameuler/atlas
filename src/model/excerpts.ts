@@ -18,9 +18,9 @@ import {
 } from 'typedoc'
 import { unified } from 'unified'
 
-import { LinkResolver } from './model.js'
-import { Docs, DocsBlock } from './docs.js'
 import { unused } from './comment.js'
+import { Docs, DocsBlock } from './docs.js'
+import { LinkResolver } from './model.js'
 
 interface ExcerptOptions {
     readonly space?: number | string | false
@@ -57,7 +57,7 @@ export class Excerpt {
     #partsResolver: () => (ExcerptPart | ExcerptPart[])[]
 
     private constructor(
-        partsResolver: (() => (ExcerptPart | ExcerptPart[])[]),
+        partsResolver: () => (ExcerptPart | ExcerptPart[])[],
         kind?: 'normal' | 'type' | 'member',
     ) {
         this.#partsResolver = partsResolver
@@ -98,7 +98,10 @@ export class Excerpt {
         }
         if (linkResolver) {
             for (const reference of this.#references) {
-                if (typeof reference.ref === 'number' || reference.ref instanceof ReflectionSymbolId) {
+                if (
+                    typeof reference.ref === 'number' ||
+                    reference.ref instanceof ReflectionSymbolId
+                ) {
                     reference.ref = linkResolver.resolve(reference.ref)
                 }
             }
@@ -222,10 +225,7 @@ export class Excerpt {
         return unified().use(rehypeStringify).stringify(root)
     }
 
-    static of(
-        reflection: DeclarationReflection | SignatureReflection,
-        options: ExcerptOptions,
-    ) {
+    static of(reflection: DeclarationReflection | SignatureReflection, options: ExcerptOptions) {
         switch (reflection.kind) {
             case ReflectionKind.Class:
                 return Excerpt.ofClass(reflection, options)
@@ -250,7 +250,10 @@ export class Excerpt {
                 case ReflectionKind.Interface:
                     if (reflection.kind === ReflectionKind.CallSignature) {
                         return new Excerpt(
-                            () => [indentPart(options), callSignatureParts(reflection, options, ': ')],
+                            () => [
+                                indentPart(options),
+                                callSignatureParts(reflection, options, ': '),
+                            ],
                             'member',
                         )
                     } else if (reflection.kind === ReflectionKind.IndexSignature) {
@@ -281,7 +284,10 @@ export class Excerpt {
     }
 
     static ofProperty(declaration: DeclarationReflection, options: ExcerptOptions = {}) {
-        return new Excerpt(() => [indentPart(options), propertyParts(declaration, options)], 'member')
+        return new Excerpt(
+            () => [indentPart(options), propertyParts(declaration, options)],
+            'member',
+        )
     }
 
     static ofClass(declaration: DeclarationReflection, options: ExcerptOptions = {}) {
@@ -435,7 +441,8 @@ function getTypePriority(type: SomeType) {
             }
             return -2
         }
-        case 'unknown': return -3
+        case 'unknown':
+            return -3
     }
     return 0
 }
@@ -621,7 +628,11 @@ const typeVisitor: TypeVisitor<ExcerptPart[], [TypeContext, ExcerptOptions]> = {
 
         if (options.collapse) {
             return wrap(type, context, ['{ /*...*/ }'])
-        } else if (allSignatures.length === 1 && callSignatures.length === 1 && children.length === 0) {
+        } else if (
+            allSignatures.length === 1 &&
+            callSignatures.length === 1 &&
+            children.length === 0
+        ) {
             // () => type; only if the only signature & member is a call signature
             return wrap(
                 arrowFunctionType,
@@ -938,7 +949,11 @@ function indentPart(options: ExcerptOptions) {
     }
 }
 
-function commentParts(ref: DeclarationReflection | SignatureReflection, sep: string, options: ExcerptOptions) {
+function commentParts(
+    ref: DeclarationReflection | SignatureReflection,
+    sep: string,
+    options: ExcerptOptions,
+) {
     if (options.comments === false || !unused(ref.comment)) return []
     const parts: ExcerptPart[] = []
     const docs = Docs.of(ref, true)
@@ -961,18 +976,33 @@ function commentParts(ref: DeclarationReflection | SignatureReflection, sep: str
     return ['/**', sep, ' * ', ...replaceLineBreaks(parts, sep + ' * '), sep, ' */', sep]
 }
 
-function docsParamBlockParts(members: readonly DocsBlock[] | undefined, tag: `@${string}`, parts: ExcerptPart[]) {
-    const blocks = members?.filter(block => block.parts.length > 0 && block.heading?.text)
+function docsParamBlockParts(
+    members: readonly DocsBlock[] | undefined,
+    tag: `@${string}`,
+    parts: ExcerptPart[],
+) {
+    const blocks = members?.filter((block) => block.parts.length > 0 && block.heading?.text)
     if (blocks) {
         if (parts.length > 0) parts.push('\n')
         for (const block of blocks) {
             if (block.heading?.text) {
-                parts.push('\n', tag, ' ', block.heading.text, ' - ', ...commentContentParts(block.parts))
+                parts.push(
+                    '\n',
+                    tag,
+                    ' ',
+                    block.heading.text,
+                    ' - ',
+                    ...commentContentParts(block.parts),
+                )
             }
         }
     }
 }
-function docsBlockParts(block: DocsBlock | undefined, tag: `@${string}` | null, parts: ExcerptPart[]) {
+function docsBlockParts(
+    block: DocsBlock | undefined,
+    tag: `@${string}` | null,
+    parts: ExcerptPart[],
+) {
     if (block && block.parts.length > 0) {
         if (parts.length > 0) parts.push('\n\n')
         if (tag) {

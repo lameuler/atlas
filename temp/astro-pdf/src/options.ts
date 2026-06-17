@@ -511,7 +511,7 @@ const schema = z.object({
              *
              * @experimental
              */
-            coin: z.function(z.tuple([]), z.boolean()).optional(),
+            coin: z.function({ input: z.tuple([]), output: z.boolean() }).optional(),
         })
         .optional(),
 })
