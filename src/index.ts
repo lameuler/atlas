@@ -3,7 +3,7 @@ import { unified } from '@astrojs/markdown-remark'
 import sitemap from '@astrojs/sitemap'
 import svelte from '@astrojs/svelte'
 import virtual from '@rollup/plugin-virtual'
-import type { AstroConfig, AstroIntegration } from 'astro'
+import type { AstroConfig, AstroIntegration, RehypePlugins } from 'astro'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { ReflectionSymbolId } from 'typedoc'
 
@@ -130,7 +130,10 @@ export default function atlas(options: AtlasOptions): AstroIntegration {
                         },
                     },
                 })
-                const finalConfig = updateConfig({
+
+                const rehypePlugins: RehypePlugins = [rehypeAside, [rehypeLinks, updatedConfig]]
+
+                updateConfig({
                     vite: {
                         plugins: [
                             virtual({
@@ -138,23 +141,25 @@ export default function atlas(options: AtlasOptions): AstroIntegration {
                             }),
                         ],
                     },
-                    markdown: {
-                        processor: unified({
-                            rehypePlugins: [rehypeAside, [rehypeLinks, updatedConfig]],
-                        }),
-                    },
-                })
-                globalThis.atlasAstroMarkdownOptions = finalConfig.markdown
-                updateConfig({
+                    // markdown config for astro to process md files
                     markdown: {
                         processor: unified({
                             rehypePlugins: [
+                                ...rehypePlugins,
                                 rehypeHeadingIds,
                                 [rehypeAutolinkHeadings, { behavior: 'append', content: linkIcon }],
                             ],
                         }),
                     },
                 })
+
+                // markdown config for markdown from tsdoc comments
+                globalThis.atlasAstroMarkdownOptions = {
+                    rehypePlugins,
+                    shikiConfig: updatedConfig.markdown.shikiConfig,
+                }
+
+                updateConfig({})
             },
             'astro:config:done': (options) => {
                 config = options.config

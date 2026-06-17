@@ -1,5 +1,4 @@
-/* eslint-disable no-var */
-import { AstroConfig } from 'astro'
+import type { RehypePlugins, RemarkPlugins, ShikiConfig } from 'astro'
 import { DataStore } from 'astro/loaders'
 
 import { LoaderOptions } from '../content.js'
@@ -11,7 +10,13 @@ declare global {
     var atlasSidebar: Group[] | undefined
     var atlasLoaderStore: DataStore | undefined
     var atlasLoaderOptions: Required<LoaderOptions> | undefined
-    var atlasAstroMarkdownOptions: AstroConfig['markdown'] | undefined
+    var atlasAstroMarkdownOptions:
+        | {
+              remarkPlugins?: RemarkPlugins
+              rehypePlugins?: RehypePlugins
+              shikiConfig?: ShikiConfig
+          }
+        | undefined
     var atlasReference:
         | {
               pages: { id: string; href: string; named: Named }[]

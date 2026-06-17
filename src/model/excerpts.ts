@@ -128,7 +128,7 @@ export class Excerpt {
         const shikiConfig = globalThis.atlasAstroMarkdownOptions?.shikiConfig
         // using tokens gives better types to work with
         const result =
-            shikiConfig && Object.keys(shikiConfig?.themes).length > 0
+            shikiConfig && shikiConfig?.themes && Object.keys(shikiConfig?.themes).length > 0
                 ? await codeToTokens(source, {
                       lang: 'ts',
                       themes: shikiConfig?.themes,
