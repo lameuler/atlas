@@ -5,7 +5,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseFrontmatter } from '@astrojs/markdown-remark'
 import { type Loader, glob } from 'astro/loaders'
 import { slug } from 'github-slugger'
-import { z } from 'zod'
+import { z } from 'astro/zod'
+
 
 const page = z
     .object({
@@ -21,9 +22,6 @@ const schema = z.object({
     prev: page.optional(),
     next: page.optional(),
 })
-
-/** @deprecated */
-export const docsSchema = schema
 
 type GenerateIdOptions = {
     entry: string
@@ -49,7 +47,7 @@ function defaultGenerateId({ entry, data }: GenerateIdOptions) {
         .replace(/(^|\/)index$/, '/')
 }
 
-export function docsLoader(options: LoaderOptions): Loader {
+export function docsLoader(options: LoaderOptions) {
     const generateId = options.generateId ?? defaultGenerateId
     globalThis.atlasLoaderOptions = {
         base: options.base,
@@ -63,7 +61,7 @@ export function docsLoader(options: LoaderOptions): Loader {
             return loader.load(context)
         },
         schema,
-    }
+    } satisfies Loader
 }
 
 export async function getId(entry: string) {
