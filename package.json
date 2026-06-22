@@ -30,9 +30,12 @@
         "temp/*"
     ],
     "peerDependencies": {
-        "astro": "^6.4.0"
+        "@astrojs/svelte": "^8.1.2",
+        "astro": "^6.4.0",
+        "svelte": "^5.16.0"
     },
     "devDependencies": {
+        "@astrojs/svelte": "^8.1.2",
         "@eslint/js": "^9.17.0",
         "@trivago/prettier-plugin-sort-imports": "^4.3.0",
         "@types/hast": "^3.0.4",
@@ -45,6 +48,7 @@
         "globals": "^15.14.0",
         "prettier": "^3.4.2",
         "prettier-plugin-astro": "^0.14.1",
+        "svelte": "^5.16.0",
         "typescript": "^5.7.2",
         "typescript-eslint": "^8.18.2",
         "unified": "^11.0.5",
@@ -53,7 +57,6 @@
     "dependencies": {
         "@astrojs/markdown-remark": "^7.2.0",
         "@astrojs/sitemap": "^3.7.3",
-        "@astrojs/svelte": "^8.1.2",
         "@lameuler/ler-astro": "^2.6.0",
         "@rollup/plugin-virtual": "^3.0.2",
         "@shikijs/transformers": "^4.2.0",
@@ -69,7 +72,6 @@
         "remark-rehype": "^11.1.1",
         "remark-smartypants": "^3.0.2",
         "shiki": "^4.2.0",
-        "svelte": "^5.16.0",
         "typedoc": "~0.28.19",
         "unist-util-visit": "^5.0.0"
     },
