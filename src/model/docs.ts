@@ -10,7 +10,7 @@ import {
 
 import { use } from './comment.js'
 import { getInlineProcessor, getProcessor, getTextProcessor } from './markdown.js'
-import { LinkResolver } from './model.js'
+import type { LinkResolver } from './processor.js'
 
 class DocsReference {
     #text: string

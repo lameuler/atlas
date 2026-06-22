@@ -1,15 +1,15 @@
 ---
-import { DocsBlock } from '../docs.js'
+import type { DocsBlock } from '../docs.js'
 import Heading from './Heading.astro'
 
 interface Props {
-    block: DocsBlock
+    block?: DocsBlock
     sep?: string
 }
 
 const { block, sep } = Astro.props
 
-const html = Astro.slots.has('default') ? '-' : await block.render(true)
+const html = Astro.slots.has('default') ? '-' : await block?.render() ?? '-'
 ---
 
 {

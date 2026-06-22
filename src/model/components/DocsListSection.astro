@@ -1,5 +1,5 @@
 ---
-import { DocsBlock } from '../docs.js'
+import type { DocsBlock } from '../docs.js'
 import DocsBlockInline from './DocsBlockInline.astro'
 import DocsBlockSection from './DocsBlockSection.astro'
 
@@ -10,7 +10,7 @@ interface Props {
 const { head, members } = Astro.props
 ---
 
-<DocsBlockSection block={head ?? new DocsBlock([])}>
+<DocsBlockSection block={head}>
     <ul>
         {
             members.map((block) => (

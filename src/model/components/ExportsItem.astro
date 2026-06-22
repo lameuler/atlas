@@ -1,6 +1,6 @@
 ---
-import { DocsBlock } from '../docs.js'
-import { Named } from '../model.js'
+import type { DocsBlock } from '../docs.js'
+import type { Named } from '../model.js'
 import DocsBlockInline from './DocsBlockInline.astro'
 
 interface Props {
@@ -12,7 +12,7 @@ const { block, parent } = Astro.props
 ---
 
 <li>
-    <DocsBlockInline block={block ?? new DocsBlock([])} sep="–">
+    <DocsBlockInline block={block} sep="–">
         <b slot="heading"
             >{
                 parent.href ? (

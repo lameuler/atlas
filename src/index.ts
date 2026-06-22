@@ -7,7 +7,7 @@ import type { AstroConfig, AstroIntegration, RehypePlugins } from 'astro'
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
 import { ReflectionSymbolId } from 'typedoc'
 
-import { getExports } from './model/model.js'
+import { getExports } from './model/processor.js'
 import pagefind from './pagefind.js'
 import { rehypeAside, rehypeLinks } from './plugins.js'
 import previews from './previews.js'

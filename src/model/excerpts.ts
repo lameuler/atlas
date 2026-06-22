@@ -20,7 +20,7 @@ import { unified } from 'unified'
 
 import { unused } from './comment.js'
 import { Docs, DocsBlock } from './docs.js'
-import { LinkResolver } from './model.js'
+import type { LinkResolver } from './processor.js'
 
 interface ExcerptOptions {
     readonly space?: number | string | false
