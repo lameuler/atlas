@@ -11,10 +11,8 @@ import type EventEmitter from 'node:events'
 
 import type { AstroIntegration } from 'astro'
 import type { LocalImageProps } from 'astro/assets'
-import type {
-    Options,
-    PageOptions,
-} from './options.js'
+
+import type { Options, PageOptions } from './options.js'
 import _other, { Other } from './other/index.js'
 
 /**
@@ -175,11 +173,8 @@ export default function pdf(options: Options): AstroIntegration {
     return {
         name: 'astro-pdf',
         hooks: {
-            'astro:config:done': () => {
-            },
-            'astro:build:done': async () => {
-                
-            },
+            'astro:config:done': () => {},
+            'astro:build:done': async () => {},
         },
     }
 }

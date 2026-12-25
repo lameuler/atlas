@@ -1,4 +1,3 @@
-
 import type { AstroConfig } from 'astro'
 import type {
     Browser,
@@ -447,6 +446,4 @@ export interface OutputOptions {
 }
 
 export type OutputEntries<T extends OutputOptions | string | undefined> =
-    | T
-    | T[]
-    | ((ctx: { page: Page }) => T | T[] | Promise<T | T[]>)
+    T | T[] | ((ctx: { page: Page }) => T | T[] | Promise<T | T[]>)
