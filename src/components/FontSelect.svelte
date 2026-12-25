@@ -7,7 +7,7 @@
 </script>
 
 {#each Object.keys(options) as key}
-    <label data-font={key} class:selected={ selected === key }>
+    <label data-font={key} class={{ selected: selected === key }}>
         <input type="radio" bind:group={selected} name="font-select" value={key}/>
         <svg viewBox="0 0 24 24" class="icon">
             <path d="M5 12l5 5l10 -10" />

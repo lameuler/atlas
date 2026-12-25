@@ -88,7 +88,7 @@
             Reset
         </button>
     {/if}
-    <menu bind:this={menu} class:showing>
+    <menu bind:this={menu} class={{ showing }}>
         <li class="size">
             <span>Font size</span>
             <SizeControl bind:value={size}/>
