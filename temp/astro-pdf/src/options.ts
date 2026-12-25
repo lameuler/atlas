@@ -530,3 +530,14 @@ const n: NewOptions = {
 }
 
 n.concurrent = 'auto'
+
+export interface OutputOptions {
+    path: string
+    beforeOutput?: (ctx: { page: Page }) => Promise<void> | void
+    throwOnFail?: boolean
+}
+
+export type OutputEntries<T extends OutputOptions | string | undefined> =
+    | T
+    | T[]
+    | ((ctx: { page: Page }) => T | T[] | Promise<T | T[]>)

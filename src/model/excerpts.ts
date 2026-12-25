@@ -336,6 +336,7 @@ export class Excerpt {
             } else {
                 parts.push('type ', declaration.name)
             }
+            parts.push(...typeParameterParts(declaration.typeParameters, options))
             parts.push(' = ')
             if (declaration.type) {
                 parts.push(...declaration.type.visit(typeVisitor, TypeContext.none, options))
