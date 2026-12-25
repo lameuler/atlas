@@ -440,5 +440,13 @@ export default function pdf(options: Options): AstroIntegration {
 }
 
 export type { Options, PageOptions }
-export type { PagesEntry, PagesFunction, PagesMap, PDFOptions, NewOptions, OutputOptions, OutputEntries } from './options.js'
+export type {
+    PagesEntry,
+    PagesFunction,
+    PagesMap,
+    PDFOptions,
+    NewOptions,
+    OutputOptions,
+    OutputEntries,
+} from './options.js'
 export type { ServerOutput } from './server.js'

@@ -137,7 +137,7 @@ export default function atlas(options: AtlasOptions): AstroIntegration {
                     vite: {
                         ssr: {
                             // manually declare this in case astro does not detect it as a astro component package (eg when using pnpm)
-                            noExternal: ['@lameuler/ler-astro']
+                            noExternal: ['@lameuler/ler-astro'],
                         },
                         plugins: [
                             virtual({

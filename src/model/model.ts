@@ -1,7 +1,4 @@
-
-import type {
-    SourceReference,
-} from 'typedoc'
+import type { SourceReference } from 'typedoc'
 
 import { Docs, DocsBlock, DocsHeading } from './docs.js'
 import { Excerpt } from './excerpts.js'

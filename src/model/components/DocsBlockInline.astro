@@ -9,7 +9,7 @@ interface Props {
 
 const { block, sep } = Astro.props
 
-const html = Astro.slots.has('default') ? '-' : await block?.render() ?? '-'
+const html = Astro.slots.has('default') ? '-' : ((await block?.render()) ?? '-')
 ---
 
 {

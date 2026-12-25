@@ -7,13 +7,18 @@ import {
     ReflectionSymbolIdString,
     SignatureReflection,
 } from 'typedoc'
+
 import { getEntryPathname } from '../util.js'
-
-import { isContainer, isEntry, ExportGroup, NamedList } from './model.js'
-import type { DeclarationKind, Declaration, Named, EntryPoint, ContainerDeclaration } from './model.js'
-
 import { Docs, DocsBlock } from './docs.js'
 import { Excerpt } from './excerpts.js'
+import { ExportGroup, NamedList, isContainer, isEntry } from './model.js'
+import type {
+    ContainerDeclaration,
+    Declaration,
+    DeclarationKind,
+    EntryPoint,
+    Named,
+} from './model.js'
 
 function getDeclarationKind(refKind: ReflectionKind): DeclarationKind | undefined {
     const map: Partial<Record<ReflectionKind, DeclarationKind>> = {
